@@ -12,3 +12,5 @@
   $ _sudo port install numpy scipy opencv +python27_
 
 4. Download the mrgaze package from GitHub
+
+
