@@ -13,4 +13,6 @@
 
 4. Download the mrgaze package from GitHub
 
+  [https://github.com/jmtyszka/mrgaze/archive/master.zip](Download the zip archive from here)
+
 
