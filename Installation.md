@@ -13,6 +13,10 @@
 
 4. Download the mrgaze package from GitHub
 
-  [https://github.com/jmtyszka/mrgaze/archive/master.zip](Download the zip archive from here)
+  [Download the zip archive from here](https://github.com/jmtyszka/mrgaze/archive/master.zip)
+
+5. Expand the zip archive and run the setup.py script
+
+  $ _sudo python setup.py install_
 
 
