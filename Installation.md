@@ -2,7 +2,10 @@
 
 ### Mac OS 10.9 (Mavericks)
 
+You'll need sudo permission (ask your system administrator). All lines beginning with a $ are executed from within a Terminal.
+
 1. Install the latest version of [MacPorts](www.macports.org)
+
 2. Install python 2.7
 
   $ _sudo port install python27_
