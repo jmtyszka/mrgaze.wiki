@@ -6,10 +6,10 @@ You'll need sudo permission (ask your system administrator). All lines beginning
 
 1. Install the latest version of [MacPorts](www.macports.org). See [Requirements](Requirements).
 
-2. Install python 2.7 and essential packages. See [Requirements](Requirements).
+2. Install python 2.7 and required packages. See [Requirements](Requirements).
 
 ```
-$ sudo port install python27 numpy scipy distutils opencv +python27
+$ sudo port install python27 numpy scipy disutils py27-scikit-image py27-pywavelets opencv +python27
 ```
 
 3. Download the mrgaze package from [GitHub](https://github.com/jmtyszka/mrgaze/archive/master.zip)
@@ -26,7 +26,7 @@ $ sudo python setup.py install
 
 ```
 # Add active python site-packages script directory to path
-PYBIN=`python -c "import distutils.sysconfig as ds; import os; print(os.path.join(ds.PREFIX,'bin'))"
+PYBIN=`python -c "import distutils.sysconfig as ds; import os; print(os.path.join(ds.PREFIX,'bin'))"`
 export PATH=${PATH}:${PYBIN}
 ```
 
