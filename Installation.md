@@ -8,14 +8,25 @@ You'll need sudo permission (ask your system administrator). All lines beginning
 
 2. Install python 2.7 and essential packages
 
-  $ _sudo port install python27 numpy scipy opencv +python27_
+```
+$ sudo port install python27 numpy scipy distutils opencv +python27
+```
 
-3. Download the mrgaze package from GitHub
+3. Download the mrgaze package from [GitHub](https://github.com/jmtyszka/mrgaze/archive/master.zip)
 
-  [Download the zip archive from here](https://github.com/jmtyszka/mrgaze/archive/master.zip)
+4. Expand the zip file into a temporary folder (eg ~/temp)
 
-4. Expand the zip archive and run the setup.py script
+5. Run the setup.py script within the expanded folder
 
-  $ _sudo python setup.py install_
+```
+$ sudo python setup.py install
+```
 
+6. Add the following lines to your .bashrc or .bash_profile to let your shell find the MRGAZE scripts
+
+```
+# Add active python site-packages script directory to path
+PYBIN=`python -c "import distutils.sysconfig as ds; import os; print(os.path.join(ds.PREFIX,'bin'))"
+export PATH=${PATH}:${PYBIN}
+```
 
