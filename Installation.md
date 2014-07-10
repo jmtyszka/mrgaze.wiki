@@ -9,7 +9,9 @@ You'll need sudo permission (ask your system administrator). All lines beginning
 2. Install python 2.7 and required packages. See [Requirements](Requirements).
 
 ```
-$ sudo port install python27 numpy scipy disutils py27-scikit-image py27-pywavelets opencv +python27
+$ sudo port install python27 numpy scipy disutils
+$ sudo port install py27-scikit-image py27-pywavelets
+$ sudo port install opencv +python27
 ```
 
 3. Download the mrgaze package from [GitHub](https://github.com/jmtyszka/mrgaze/archive/master.zip)
