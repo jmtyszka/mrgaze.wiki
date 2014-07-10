@@ -4,9 +4,9 @@
 
 You'll need sudo permission (ask your system administrator). All lines beginning with a $ are executed from within a Terminal.
 
-1. Install the latest version of [MacPorts](www.macports.org)
+1. Install the latest version of [MacPorts](www.macports.org). See [Requirements](Requirements).
 
-2. Install python 2.7 and essential packages
+2. Install python 2.7 and essential packages. See [Requirements](Requirements).
 
 ```
 $ sudo port install python27 numpy scipy distutils opencv +python27
