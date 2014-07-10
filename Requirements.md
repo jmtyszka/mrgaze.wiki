@@ -4,7 +4,7 @@ This package is written entirely in python 2.7 and relies heavily on numpy, scip
 
 ### Mac OS X
 
-MRGAZE was originally developed under Mac OS 10.9 (Mavericks). We won't be using Apple's python environment, rather the one supported by MacPorts.
+MRGAZE was originally developed under Mac OS 10.9 (Mavericks). We won't be using Apple's python environment, rather the one supported by MacPorts. Selecting the MacPorts python over the Apple python is covered in [Installation](Installation)
 
 | Package    | Version | Link | Comments |
 |:-----------|:--------|:-----|:---------|
@@ -15,5 +15,3 @@ MRGAZE was originally developed under Mac OS 10.9 (Mavericks). We won't be using
 | opencv     | 2.4.9+  |      | Image, video processing and machine vision |
 | matplotlib | 1.3.1+  |      | Matlab-style figure plotting |
 | distutils  | 1.91.2+ |      | Software distribution |
-
-Selecting the MacPorts python over the Apple python is covered in [Installation](Installation)
