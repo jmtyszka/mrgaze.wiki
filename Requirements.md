@@ -1,14 +1,10 @@
 # Requirements
 
-This package is written entirely in python 2.7 and relies heavily on numpy, scipy and opencv. MRGAZE was originally developed under Mac OS 10.9 (Mavericks) with MacPorts for python package management.
-
-## List of required software and python packages
-
-Although MRGAZE is pure python, the python environments under Mac OS X and Linux have notable differences. We'll try to be as specific as possible.
+This package is written entirely in python 2.7 and relies heavily on numpy, scipy and opencv. Although MRGAZE is pure python, the python environments under Mac OS X and Linux have notable differences. We'll try to be as specific as possible.
 
 ### Mac OS X
 
-We won't be using Apple's python environment, rather the one supported by MacPorts.
+MRGAZE was originally developed under Mac OS 10.9 (Mavericks). We won't be using Apple's python environment, rather the one supported by MacPorts.
 
 | Package    | Version | Link | Comments |
 |:-----------|:--------|:-----|:---------|
