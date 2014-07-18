@@ -9,3 +9,5 @@
 [Configuration File](Configuration File)  How to configure the MRGAZE pipeline
 
 [Running the Analysis](Running the Analysis)  How to run a MRGAZE single session or batch analysis
+
+[Troubleshooting](Troubleshooting)  How to solve common problems with the MRGAZE pipeline
