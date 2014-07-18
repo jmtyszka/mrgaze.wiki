@@ -1,11 +1,11 @@
 # Welcome to the MRGAZE wiki!
 
-[Requirements](Requirements)
+[Requirements](Requirements)  All the python packages required by MRGAZE
 
-[Installation](Installation)
+[Installation](Installation)  How to install MRGAZE on your computer
 
-[Data Organization](Data Organization)
+[Data Organization](Data Organization)  How to organize your eye tracking videos for analysis by MRGAZE
 
-[Configuration File](Configuration File)
+[Configuration File](Configuration File)  How to configure the MRGAZE pipeline
 
-[Running the Analysis](Running the Analysis)
+[Running the Analysis](Running the Analysis)  How to run a MRGAZE single session or batch analysis
