@@ -1,9 +1,11 @@
 # Welcome to the MRGAZE wiki!
 
-[Requirements](https://github.com/jmtyszka/mrgaze/wiki/Requirements)
+[Requirements](Requirements)
 
-[Installation](https://github.com/jmtyszka/mrgaze/wiki/Installation)
+[Installation](Installation)
 
-[Data Organization](https://github.com/jmtyszka/mrgaze/wiki/Data Organization)
+[Data Organization](Data Organization)
+
+[Configuration File](Configuration File)
 
 [Running the Analysis](Running the Analysis)
