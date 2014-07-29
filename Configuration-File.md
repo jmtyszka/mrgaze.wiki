@@ -24,6 +24,18 @@ Border width in pixels to strip from each video frame, eliminating any edge bord
 **rotate** [0]
 Clockwise rotation angle in degrees to apply to the frame. This value is limited to multiples of 90 (ie 0, 90, 180 or 270).
 
+### [PUPILSEG]
+These parameters control pupil segmentation within the pupil-iris ROI
+
+**method** [otsu]
+The segmentation method. Limited to 'otsu' or 'kmeans' for now. K-means clustering is significantly slower.
+
+**percmin** [0]
+Percentile lower bound for robust rescaling of pupil ROI. Values between 0 and 5 are typical.
+
+**percmac** [50]
+Percentile upper bound for robust rescaling of pupil ROI. Values less than 50 are typical to emphasize the darkest regions. Values slightly greater than the estimated percent fraction of the ROI occupied by the pupil work well.
+
 ###[RANSAC]
 These are parameters for the RANSAC ellipse fitting of the pupil boundary once the pupil/iris has been identified in the video frame.
 
