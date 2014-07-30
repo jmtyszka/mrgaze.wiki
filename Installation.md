@@ -37,7 +37,7 @@ export PATH=${PATH}:${PYBIN}
 1. Install Dependencies. 
 
 ```
-$ sudo apt-get install python-setuptools python-numpy python-scipy python-opencv
+$ sudo apt-get install python-setuptools python-numpy python-scipy python-opencv python-pywt python-skimage
 ```
 
 2. Run the setup.py script within the expanded folder
