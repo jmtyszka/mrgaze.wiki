@@ -32,3 +32,16 @@ PYBIN=`python -c "import distutils.sysconfig as ds; import os; print(os.path.joi
 export PATH=${PATH}:${PYBIN}
 ```
 
+### Ubuntu 14.04.1 LTS, Trusty Tahr
+
+1. Install Dependencies. 
+
+```
+$ sudo apt-get install python-setuptools python-numpy python-scipy
+```
+
+2. Run the setup.py script within the expanded folder
+
+```
+$ sudo python setup.py install
+```
