@@ -66,6 +66,22 @@ When this parameter is True, an attempt is made to minimize the MRI scanline art
 **zthresh** [8.0]
 Frame-to-frame differences with a z-score exceeding this value are considered artifacts and repaired using rows from the other interleaved frame (for interleaved video only).
 
+**motioncorr** [highpass]
+Head motion correction method. Can take one of the following values:
+
+* none
+
+* highpass : High pass temporal filtering of the pupil center. The long-term baseline is estimated using a moving median filter and subtracted from the x and y pupil center timeseries. The pupil center position corresponding to central target fixation (0.5, 0.5) is then added back, effectively imposing an assumption of central fixation for the majority of the expriment. This approach only works well if the participants spends more than 50% of the time centrally fixating (common in some fMRI tasks).
+
+* knownfixation : [not yet implemented]
+
+* pseudoglint : [not yet implemented]
+
+* glint : [not yet implemented]
+
+**mocokernel** [151]
+Width in samples of the moving median filter used to estimate baseline drift by the highpass motion correction.
+
 ##[CALIBRATION]
 These parameters control the calibration of gaze position estimation (derived from the cal.* video).
 
@@ -73,10 +89,19 @@ These parameters control the calibration of gaze position estimation (derived fr
 When this parameter is True, the calibration derived from the cal video is used to map pupil centers to gaze location.
 
 **targetx** [0.5, 0.1, 0.9, 0.1, 0.1, 0.5, 0.1, 0.9, 0.5]
-This a vector of values for the fractional x (horizontal) coordinate of each fixation during the calibration video. At least 9 points should be provided.
+This a vector of values for the fractional x (horizontal) coordinate of each fixation during the calibration video. At least 6 points should be provided.
 
 **targety** [0.5, 0.9, 0.9, 0.1, 0.9, 0.9, 0.5, 0.5, 0.1]
 This a vector of values for the fractional y (vertical) coordinate of each fixation during the calibration video. This vector should be the same length as targetx
+
+**heatpercmin** [5.0]
+Lower percentile on x and y projections of the calibration heatmap for bounding box estimation. Excludes extreme pupil center outliers from calibration.
+
+**heatpercmin** [95.0]
+Upper percentile on x and y projections of the calibration heatmap for bounding box estimation. Excludes extreme pupil center outliers from calibration.
+
+**heatsigma** [2.0]
+Gaussian blurring sigma in pixels used to smooth calibration heatmap. Regularizes spatial fixation detection.
 
 ##[OUTPUT]
 These parameters control text and graphical output from the pipeline.
