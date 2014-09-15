@@ -5,7 +5,7 @@
 
 ### Pupil Detection Problems
 
-If you're seeing too many missed pupils (or false alarm blinks), try adjusting the LBP:minneighbors parameter in the config file. The default is 40, with higher numbers reducing false positive rates (pupil detected when there's a blink, or detected in the wrong place) and lower numbers improving false negative rates (pupil not detected when it's actually there). Set OUTPUT:graphics = True and OUTPUT:overwrite = True to use the pupil detection monitor window to monitor performance in real time.
+If you're seeing either too many missed pupils or false alarm blinks, try adjusting the LBP:minneighbors parameter in the config file. The default is 40, with higher numbers reducing false positive rates (pupil detected when there's a blink, or detected in the wrong place) and lower numbers improving false negative rates (pupil not detected when it's actually there). Set OUTPUT:graphics = True and OUTPUT:overwrite = True to use the pupil detection monitor window to monitor performance in real time.
 
 ### Unstable Pupil Boundary
 
