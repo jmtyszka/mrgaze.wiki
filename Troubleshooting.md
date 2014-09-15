@@ -1,7 +1,5 @@
 ### Path Issues
-1. Cannot run mrgaze_*.py scripts
-
-> Check that binary install directory for python is in your path and rerun your .bashrc or .bash_profile script (OS X and Linux).
+If you cannot run mrgaze_*.py scripts check that the binary install directory for python is in your path and rerun your .bashrc or .bash_profile script (OS X and Linux).
 
 ### Pupil Detection Problems
 
