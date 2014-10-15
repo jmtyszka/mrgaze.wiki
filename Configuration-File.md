@@ -28,13 +28,16 @@ Clockwise rotation angle in degrees to apply to the frame. This value is limited
 These parameters control pupil segmentation within the pupil-iris ROI
 
 **method** [otsu]
-The segmentation method. Limited to 'otsu' or 'kmeans' for now. K-means clustering is significantly slower.
+The segmentation method: 'manual', 'otsu' or 'kmeans'. K-means clustering has a significant time penalty.
 
-**percmin** [0]
-Percentile lower bound for robust rescaling of pupil ROI. Values between 0 and 5 are typical.
+**pupil_percmax** [25]
+Percentile upper bound for fraction of ROI occupied by pupil. This value is scaled up slightly and used to clamp the upper intensity during robust rescaling, emphasizing dark regions in the ROI (namely the pupil).
 
-**percmac** [50]
-Percentile upper bound for robust rescaling of pupil ROI. Values less than 50 are typical to emphasize the darkest regions. Values slightly greater than the estimated percent fraction of the ROI occupied by the pupil work well.
+**glint_percmin** [99]
+Percentile lower bound for identifying bright glints within the pupil ROI.
+
+**pupil_threshold** [20]
+Absolute upper threshold for the pupil intensity in range [0, 255]. Useful for real-time eye tracking systems calling the mrgaze package functions, or when automatic threshold never seems to work just right.
 
 ###[RANSAC]
 These are parameters for the RANSAC ellipse fitting of the pupil boundary once the pupil/iris has been identified in the video frame.
