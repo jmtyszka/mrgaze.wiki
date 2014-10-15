@@ -31,10 +31,10 @@ These parameters control pupil segmentation within the pupil-iris ROI
 The segmentation method: 'manual', 'otsu' or 'kmeans'. K-means clustering has a significant time penalty.
 
 **pupil_percmax** [25]
-Percentile upper bound for fraction of ROI occupied by pupil. This value is scaled up slightly and used to clamp the upper intensity during robust rescaling, emphasizing dark regions in the ROI (namely the pupil).
+Estimated maximum area fraction of the ROI occupied by the pupil, in percent. This value is scaled up slightly and used to clamp the upper intensity during robust rescaling, emphasizing dark regions in the ROI (namely the pupil).
 
 **glint_percmin** [99]
-Percentile lower bound for identifying bright glints within the pupil ROI.
+Estimated maximum area fraction of the ROI occupied by the glint(s). Used to detect bright glints within the ROI.
 
 **pupil_threshold** [20]
 Absolute upper threshold for the pupil intensity in range [0, 255]. Useful for real-time eye tracking systems calling the mrgaze package functions, or when automatic threshold never seems to work just right.
