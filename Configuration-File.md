@@ -33,7 +33,7 @@ The segmentation method: 'manual', 'otsu' or 'kmeans'. K-means clustering has a 
 **pupil_percmax** [25]
 Estimated maximum area fraction of the ROI occupied by the pupil, in percent. This value is scaled up slightly and used to clamp the upper intensity during robust rescaling, emphasizing dark regions in the ROI (namely the pupil).
 
-**glint_percmin** [99]
+**glint_percmax** [1]
 Estimated maximum area fraction of the ROI occupied by the glint(s). Used to detect bright glints within the ROI.
 
 **pupil_threshold** [20]
