@@ -15,50 +15,67 @@ The expected filename extension for calibration and gaze video files
 **outputextension** [.mov]
 The filename extension for output videos (preprocessed with pupil ROI and boundary overlayed)
 
-**downsampling** [4]
+**inputfps** [29.97]
+Frames per second of the input video. This is sometimes misread from video headers, so it's safer to provide it here in the config file.
+
+**downsampling** [1]
 Downsampling factor used on the full frame to improve pupilometry performance. In general there is no need to perform pupilometry at full NTSC resolution over the whole eye region.
 
-**border** [16]
+**border** [0]
 Border width in pixels to strip from each video frame, eliminating any edge border introduced by frame grabbing. The border is stripped from all edges, so the total width and height are reduced by twice the border.
 
 **rotate** [0]
 Clockwise rotation angle in degrees to apply to the frame. This value is limited to multiples of 90 (ie 0, 90, 180 or 270).
 
-### [PUPILSEG]
-These parameters control pupil segmentation within the pupil-iris ROI
-
-**method** [otsu]
-The segmentation method: 'manual', 'otsu' or 'kmeans'. K-means clustering has a significant time penalty.
-
-**pupil_percmax** [25]
-Estimated maximum area fraction of the ROI occupied by the pupil, in percent. This value is scaled up slightly and used to clamp the upper intensity during robust rescaling, emphasizing dark regions in the ROI (namely the pupil).
-
-**glint_percmax** [1]
-Estimated maximum area fraction of the ROI occupied by the glint(s). Used to detect bright glints within the ROI.
-
-**pupil_threshold** [20]
-Absolute upper threshold for the pupil intensity in range [0, 255]. Useful for real-time eye tracking systems calling the mrgaze package functions, or when automatic threshold never seems to work just right.
-
-###[RANSAC]
-These are parameters for the RANSAC ellipse fitting of the pupil boundary once the pupil/iris has been identified in the video frame.
-
-**maxiterations** [5]
-Maximum number of outer loop iterations on random ellipses
-
-**maxrefinements** [3]
-Maximum number of inner loop refinements of inlier points.
-
-**maxinlierperc** [95]
-Maximum percentage of inlier points allowed. If the inlier percentage exceeds this value, the fit is good and the loop exits.
+### [PUPILDETECT]
+**enabled** [True]
 
 ##[LBP]
 These parameters are for the Local Binary Pattern classifier which detects pupil-iris-like patterns in the video frame. This approach is faster than a Haar cascade, but serves the same purpose.
 
-**minneighbors** [16]
-The minimum number of detected objects found in the same location across multiple object scalings. The higher the number, the lower the false detection rate (but the higher the false negative rate). In other words, high numbers make the detector more careful about calling and object a pupil/iris.
+**specificity** [40]
+Specificity or "fussiness" of the pupil detection. The higher the number, the less likely the detector is to mis-identify a pupil in the video frame. Conversely, the lower the number, the less likely the detector is to miss a pupil if one exists - if many pupils are being missed in the video, try lowering the specificity. Technically this is the minimum number of detected objects found in the same location across multiple object scalings.
 
 **scalefactor** [1.05]
 Fractional scale factor step size used during scaling loop of classifier. 1.05 is a good general scale factor step.
+
+### [PUPILSEG]
+These parameters control pupil segmentation within the pupil-iris ROI
+
+**method** [manual]
+Pupil segmentation threshold method: 'manual' or 'otsu'. If 'manual' is selected, the 'pupilthresholdperc' value is used to identify dark pixels within the pupil.
+
+**pupildiameterperc** [25.0]
+Estimated diameter of a typical pupil as a percentage of pupil detection ROI (or video frame width if pupil detection is disabled). Setting this value accurately helps improve pupil segmentation accuracy.
+
+**glintdiameterperc** [2.0]
+Estimated diameter of a typical glint as a percentage of pupil detection ROI (or video frame width if pupil detection is disabled). Setting this value accurately helps improve glint segmentation accuracy.
+
+**pupilthresholdperc** [50.0]
+Upper threshold for dark pupil voxels as a percentage of the adjusted ROI intensity range. If the fitted pupil ellipse appears too small or unstable, try increasing this value. If the fitted pupil ellipse seems to big and unstable, try reducing this value.
+
+###[PUPILFIT]
+These parameters control the pupil boundary ellipse fitting method.
+
+**method** [ROBUST_LSQ]
+The algorithm used to fit an ellipse to the segmented pupil boundary. Possible values are:
+
+* RANSAC_SUPPORT: Uses image intensity support from the raw image to constrain a RANSAC ellipse fitter. 
+
+* RANSAC: Conventional RANSAC robust ellipse fitter. 
+
+* ROBUST_LSQ: Iterates on a least-squares ellipse fitter
+
+* LSQ: Simple least-squares ellipse fitter.
+
+**maxiterations** [5]
+Maximum number of outer loop iterations on random ellipses for RANSAC fitters only.
+
+**maxrefinements** [3]
+Maximum number of inner loop refinements of inlier points for RANSAC and robust LSQ fitters.
+
+**maxinlierperc** [95]
+Maximum percentage of inlier points allowed for RANSAC and robust LSQ fitters. If the inlier percentage exceeds this value, the fit is considered good and the loop exits.
 
 ##[ARTIFACTS]
 Theses parameters control whether MRI artifact (horizontal scan line artifacts from RF and gradient pulses) is performed and the z-score detection threshold for considering a frame-to-frame difference an artifact.
