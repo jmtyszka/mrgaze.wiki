@@ -43,7 +43,7 @@ Fractional scale factor step size used during scaling loop of classifier. 1.05 i
 These parameters control pupil segmentation within the pupil-iris ROI
 
 **method** [manual]
-Pupil segmentation threshold method: 'manual' or 'otsu'. If 'manual' is selected, the 'pupilthresholdperc' value is used to identify dark pixels within the pupil.
+Pupil segmentation threshold method: 'manual' or 'otsu'. If 'manual' is selected, the 'pupilthresholdperc' value (below) is used to identify dark pixels within the pupil.
 
 **pupildiameterperc** [25.0]
 Estimated diameter of a typical pupil as a percentage of pupil detection ROI (or video frame width if pupil detection is disabled). Setting this value accurately helps improve pupil segmentation accuracy.
