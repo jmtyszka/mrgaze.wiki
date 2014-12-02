@@ -52,7 +52,7 @@ Estimated diameter of a typical pupil as a percentage of pupil detection ROI (or
 Estimated diameter of a typical glint as a percentage of pupil detection ROI (or video frame width if pupil detection is disabled). Setting this value accurately helps improve glint segmentation accuracy.
 
 **pupilthresholdperc** [50.0]
-Upper threshold for dark pupil voxels as a percentage of the adjusted ROI intensity range. If the fitted pupil ellipse appears too small or unstable, try increasing this value. If the fitted pupil ellipse seems to big and unstable, try reducing this value.
+('manual' method only) Upper threshold for dark pupil voxels as a percentage of the adjusted ROI intensity range. If the fitted pupil ellipse appears too small or unstable, try increasing this value. If the fitted pupil ellipse seems to big and unstable, try reducing this value.
 
 ###[PUPILFIT]
 These parameters control the pupil boundary ellipse fitting method.
