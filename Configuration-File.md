@@ -40,7 +40,7 @@ Specificity or "fussiness" of the pupil detection. The higher the number, the le
 Fractional scale factor step size used during scaling loop of classifier. 1.05 is a good general scale factor step.
 
 ### [PUPILSEG]
-These parameters control pupil segmentation within the pupil-iris ROI
+These parameters control pupil segmentation within the pupil-iris ROI or full video frame.
 
 **method** [manual]
 Pupil segmentation threshold method: 'manual' or 'otsu'. If 'manual' is selected, the 'pupilthresholdperc' value (below) is used to identify dark pixels within the pupil.
