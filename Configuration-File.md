@@ -9,7 +9,7 @@ If you need to edit the config file, the following should help you decide which 
 ### [VIDEO]
 This section covers video input and output including rotation and border trimming
 
-**inputextension** [.mpg]
+**inputextension** [.mp4]
 The expected filename extension for calibration and gaze video files
 
 **outputextension** [.mov]
