@@ -28,10 +28,10 @@ Border width in pixels to strip from each video frame, eliminating any edge bord
 Clockwise rotation angle in degrees to apply to the frame. This value is limited to multiples of 90 (ie 0, 90, 180 or 270).
 
 ### [PUPILDETECT]
-**enabled** [True]
+These parameters are for the pupil detector (Local Binary Pattern classifier) which identifies pupil-iris-like patterns in the video frame.
 
-##[LBP]
-These parameters are for the Local Binary Pattern classifier which detects pupil-iris-like patterns in the video frame. This approach is faster than a Haar cascade, but serves the same purpose.
+**enabled** [True]
+Pupil detection flag. If disabled, the full video frame is fed to the pupil segmented and ellipse fitter. Only enable the detector if the eye doesn't occupy most of the video frame.
 
 **specificity** [40]
 Specificity or "fussiness" of the pupil detection. The higher the number, the less likely the detector is to mis-identify a pupil in the video frame. Conversely, the lower the number, the less likely the detector is to miss a pupil if one exists - if many pupils are being missed in the video, try lowering the specificity. Technically this is the minimum number of detected objects found in the same location across multiple object scalings.
