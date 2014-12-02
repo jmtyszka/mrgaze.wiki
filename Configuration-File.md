@@ -60,7 +60,7 @@ These parameters control the pupil boundary ellipse fitting method.
 **method** [ROBUST_LSQ]
 The algorithm used to fit an ellipse to the segmented pupil boundary. Possible values are:
 
-* RANSAC_SUPPORT: Uses image intensity support from the raw image to constrain a RANSAC ellipse fitter. 
+* RANSAC_SUPPORT: RANSAC robust ellipse fitter with image gradient support. 
 
 * RANSAC: Conventional RANSAC robust ellipse fitter. 
 
