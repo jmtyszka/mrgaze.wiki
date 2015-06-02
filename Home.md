@@ -11,3 +11,5 @@
 [Running the Analysis](Running the Analysis)  How to run a MRGAZE single session or batch analysis
 
 [Troubleshooting](Troubleshooting)  How to solve common problems with the MRGAZE pipeline
+
+[Retraining the Classifier](Retraining the Classifier)  How to retraining the pupil-iris classifier for your data if needed
