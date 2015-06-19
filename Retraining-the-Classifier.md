@@ -68,11 +68,11 @@ If you see training failures, try reducing the value of NUM_POS in the Makefile.
 
 Installing the new classifier is also straightforward. We'll assume your local MrGaze repository is in ~/GitHub/mrgaze for this example.
 
-> % cd ~/GitHub/mrgaze
-> % cp -r mrgaze/Cascade mrgaze/Cascade_Old
-> % rm -rf mrgaze/Cascade
-> % cp -r ~/sandbox/training/Cascade mrgaze/Cascade
-> % sudo python setup.py install
+> % cd ~/GitHub/mrgaze<br>
+> % cp -r mrgaze/Cascade mrgaze/Cascade_Old<br>
+> % rm -rf mrgaze/Cascade<br>
+> % cp -r ~/sandbox/training/Cascade mrgaze/Cascade<br>
+> % sudo python setup.py install<br>
 
 This should backup the previous classifier (to mrgazae/Cascade_Old), replace the classifier with your newly trained version and install the updated MrGaze into your Python path. You may have to refresh your path (source ~/.bash_profile or similar) for the shell to recognize the updated wrapper scripts (mrgaze_single.py, etc).
 
