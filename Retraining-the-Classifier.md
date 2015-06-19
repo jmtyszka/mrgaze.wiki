@@ -29,8 +29,8 @@ You'll need to regenerate the Positive.txt and Negative.txt files. We'll start w
 
 Open matlab, switch to the duplicated training directory (~/sandbox/training in our example) and run the script using:
 
-> >> cd ~/sandbox/training
-> >> LBP_CreatePositives('Positive');
+> &gt;&gt; cd ~/sandbox/training <br>
+> &gt;&gt; LBP_CreatePositives('Positive');
 
 If all is working, you'll be presented with each JPEG image in the Positive directory in turn. You'll drag a box (the region of interest or ROI) surrounding, but slightly larger than the iris in the image. There are several keyboard shortcuts available to help get this right:
 
@@ -38,6 +38,8 @@ If all is working, you'll be presented with each JPEG image in the Positive dire
 * d : rotate the image 90 degrees clockwise (CW)
 * s : save the ROI and continue to the next image
 * q : quit without saving
+
+You can redraw the ROI as many times as you like. It'll only get saved when you press "s". Beyond that the interface is quite crude, so you may want to practice on the first 3 or 4 images a few times and exit with "q" before committing to a full run through all your Positive training images.
 
 Once you've worked through all the images, drawing and saving ROIs, you'll have a file called Positive.txt in the training directory which lists the relative path to each image and the bounding box of the ROI ready for the OpenCV classifier training.
 
@@ -49,4 +51,29 @@ That's it. You're ready to train the classifier.
 
 ### Training the classifier
 
+Training the classifier is straightforward, but be prepared to iterate on this to achieve a successful result.
 
+First, you'll need to edit the Makefile in the training directory to reflect the total number of Negative (NUM_NEG) and Positive (NUM_POSITIVE) images that will be used during training. There are some complex heuristics for estimating these numbers, but as a starting point, use the actual total number of Negative images, but only about 90% of the Positive images. So if you have 20 Negative and 200 Positive images the relevant lines in the Makefile will read:
+
+> NUM_NEG = 20<br>
+> NUM_POS = 180
+
+Now you can run the sample generation and training scripts using the Makefile:
+
+> % make all
+
+If you see training failures, try reducing the value of NUM_POS in the Makefile. With luck, you'll find a value that allows the training to complete successfully, resulting in a new directory ~/sandbox/training/Cascade
+
+### Installing the new classifier
+
+Installing the new classifier is also straightforward. We'll assume your local MrGaze repository is in ~/GitHub/mrgaze for this example.
+
+> % cd ~/GitHub/mrgaze
+> % cp -r mrgaze/Cascade mrgaze/Cascade_Old
+> % rm -rf mrgaze/Cascade
+> % cp -r ~/sandbox/training/Cascade mrgaze/Cascade
+> % sudo python setup.py install
+
+This should backup the previous classifier (to mrgazae/Cascade_Old), replace the classifier with your newly trained version and install the updated MrGaze into your Python path. You may have to refresh your path (source ~/.bash_profile or similar) for the shell to recognize the updated wrapper scripts (mrgaze_single.py, etc).
+
+Let us know how this works for you!
