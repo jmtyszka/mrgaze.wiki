@@ -8,12 +8,12 @@ MRGAZE was originally developed under Mac OS 10.9 (Mavericks). We won't be using
 
 | Package      | Version | Link | Comments |
 |:---          |:---     |:---  |:---      |
-| MacPorts     | 2.3.1+  | [MacPorts](https://www.macports.org) | OS X Package Manager |
+| MacPorts     | 2.3.4+  | [MacPorts](https://www.macports.org) | OS X Package Manager |
 | python       | 3.4+    |      | Everything now ported to python 3.4 |
-| numpy        | 1.8.1+  |      | Core numerical methods |
-| scipy        | 0.14.0+ |      | Scientific analysis |
-| scikit-image | 0.10.0+ |      | SciKit image processing |
+| numpy        | 1.10.4+ |      | Core numerical methods |
+| scipy        | 0.17.0+ |      | Scientific analysis |
+| scikit-image | 0.11.3+ |      | SciKit image processing |
 | pywavelets   | 0.4.0+  |      | Python wavelet toolbox |
-| opencv       | 2.4.9+  |      | Image, video processing and machine vision |
-| matplotlib   | 1.3.1+  |      | Matlab-style figure plotting |
-| distutils    | 1.91.2+ |      | Software distribution |
+| opencv       | 3.1.0+  |      | Image, video processing and machine vision |
+| matplotlib   | 1.5.1+  |      | Matlab-style figure plotting |
+| distutils    | 2.38+   |      | Software distribution |
