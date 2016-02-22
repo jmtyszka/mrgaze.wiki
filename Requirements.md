@@ -9,7 +9,7 @@ MRGAZE was originally developed under Mac OS 10.9 (Mavericks). We won't be using
 | Package      | Version | Link | Comments |
 |:---          |:---     |:---  |:---      |
 | MacPorts     | 2.3.1+  | [MacPorts](https://www.macports.org) | OS X Package Manager |
-| python       | 2.7.x   |      | Python 2.7 for now - upgrading to 3.x |
+| python       | 3.4+    |      | Everything now ported to python 3.4 |
 | numpy        | 1.8.1+  |      | Core numerical methods |
 | scipy        | 0.14.0+ |      | Scientific analysis |
 | scikit-image | 0.10.0+ |      | SciKit image processing |
